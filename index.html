@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weather</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
+  <symbol id="aq" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></symbol>
+</svg>
+
+<div class="app">
+  <div class="search">
+    <input id="city" type="text" placeholder="Введите город (например, Bishkek)">
+    <button id="searchBtn">Поиск</button>
+    <button id="locBtn" title="Моё местоположение">📍</button>
+    <button id="unitBtn" title="Сменить °C / °F">°C</button>
+  </div>
+  <p id="status" class="msg"></p>
+  <div id="favs" class="favs"></div>
+
+  <div class="layout">
+    <div class="col">
+      <img id="cityImg" class="cityimg" alt="" hidden>
+      <header>
+        <h1 id="place">Загрузка…</h1>
+        <div class="now"><span id="icon"></span><span id="temp"></span></div>
+        <p id="desc"></p>
+        <p id="range"></p>
+        <button id="favBtn" class="fav">☆ В избранное</button>
+      </header>
+
+      <h2>Прогноз на 7 дней</h2>
+      <div class="carousel">
+        <button id="prev" aria-label="Назад">‹</button>
+        <section id="forecast" class="forecast"></section>
+        <button id="next" aria-label="Вперёд">›</button>
+      </div>
+
+      <section class="card tip">
+        <div class="label">💡 СОВЕТ</div>
+        <p id="tip" class="tiptext">—</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card air">
+        <div class="label"><svg class="ic"><use href="#aq"/></svg>КАЧЕСТВО ВОЗДУХА</div>
+        <div id="aq" class="big">—</div>
+        <div id="aqBar" class="bar"></div>
+        <p id="aqMore" hidden></p>
+        <button id="moreBtn" class="more">Подробнее <span>›</span></button>
+      </section>
+
+      <div class="pair">
+        <section class="card mini">
+          <div class="label"><svg class="ic"><use href="#sun"/></svg>РАССВЕТ</div>
+          <div id="sunrise" class="big">—</div>
+          <div id="sunset" class="sub"></div>
+        </section>
+        <section class="card mini">
+          <div class="label"><svg class="ic"><use href="#sun"/></svg>УФ-ИНДЕКС</div>
+          <div id="uv" class="big">—</div>
+          <div id="uvText" class="big"></div>
+        </section>
+        <section class="card mini">
+          <div class="label">💧 ВЛАЖНОСТЬ</div>
+          <div id="hum" class="big">—</div>
+        </section>
+        <section class="card mini">
+          <div class="label">💨 ВЕТЕР</div>
+          <div id="wind" class="big">—</div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
